@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="168" id="KGk-i7-Jjw" customClass="HangHoaTableViewCell" customModule="MyShop" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="461" height="168"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="461" height="168"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Táo Xanh" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2br-Zu-OTC">
+                        <rect key="frame" x="10" y="10" width="361" height="30"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="30" id="brK-aB-xGT"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="40 kg" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="grN-WY-47A">
+                        <rect key="frame" x="381" y="10" width="70" height="30"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="70" id="2nP-Xb-VyL"/>
+                            <constraint firstAttribute="height" constant="30" id="LEX-Em-FNB"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="ghi chú" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0Zz-Yw-Kdf">
+                        <rect key="frame" x="10" y="95" width="441" height="68"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="9AC-K1-n57">
+                        <rect key="frame" x="10" y="55" width="441" height="25"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Giá nhập" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ffu-Yi-819">
+                                <rect key="frame" x="0.0" y="0.0" width="102.66666666666667" height="25"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="giá nhập" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xom-Df-K5w">
+                                <rect key="frame" x="112.66666666666669" y="0.0" width="103" height="25"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Giá bán" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iEZ-0w-kg6">
+                                <rect key="frame" x="225.66666666666666" y="0.0" width="102.66666666666666" height="25"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="giá bán" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z8W-KS-qde">
+                                <rect key="frame" x="338.33333333333331" y="0.0" width="102.66666666666669" height="25"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="25" id="f9G-Ed-Tto"/>
+                        </constraints>
+                    </stackView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="9AC-K1-n57" firstAttribute="top" secondItem="2br-Zu-OTC" secondAttribute="bottom" constant="15" id="0wv-0E-JCo"/>
+                    <constraint firstAttribute="trailing" secondItem="9AC-K1-n57" secondAttribute="trailing" constant="10" id="2XP-xd-yD2"/>
+                    <constraint firstAttribute="trailing" secondItem="grN-WY-47A" secondAttribute="trailing" constant="10" id="8Zh-Mv-ct7"/>
+                    <constraint firstItem="2br-Zu-OTC" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="CBr-6m-7ow"/>
+                    <constraint firstItem="0Zz-Yw-Kdf" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="Dch-iC-VnP"/>
+                    <constraint firstItem="2br-Zu-OTC" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="MhZ-fC-54c"/>
+                    <constraint firstItem="0Zz-Yw-Kdf" firstAttribute="top" secondItem="9AC-K1-n57" secondAttribute="bottom" constant="15" id="Zke-bB-oUH"/>
+                    <constraint firstItem="9AC-K1-n57" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="10" id="bcv-hB-wTe"/>
+                    <constraint firstAttribute="bottom" secondItem="0Zz-Yw-Kdf" secondAttribute="bottom" constant="5" id="ecM-fB-xn2"/>
+                    <constraint firstItem="grN-WY-47A" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="j4A-6a-A3O"/>
+                    <constraint firstItem="grN-WY-47A" firstAttribute="leading" secondItem="2br-Zu-OTC" secondAttribute="trailing" constant="10" id="oMm-go-RLr"/>
+                    <constraint firstAttribute="trailing" secondItem="0Zz-Yw-Kdf" secondAttribute="trailing" constant="10" id="pY5-kC-yDS"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="giaBanLable" destination="z8W-KS-qde" id="kAZ-a8-JII"/>
+                <outlet property="giaNhapLable" destination="Xom-Df-K5w" id="n9L-Td-9dI"/>
+                <outlet property="noteLabel" destination="0Zz-Yw-Kdf" id="6SQ-dP-KVt"/>
+                <outlet property="soLuongLable" destination="grN-WY-47A" id="GMs-iX-Kiw"/>
+                <outlet property="tenSPLable" destination="2br-Zu-OTC" id="UPi-cY-F57"/>
+            </connections>
+            <point key="canvasLocation" x="54.198473282442748" y="-23.943661971830988"/>
+        </tableViewCell>
+    </objects>
+</document>

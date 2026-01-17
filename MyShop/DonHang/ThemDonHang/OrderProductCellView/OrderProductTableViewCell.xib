@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="-49" id="KGk-i7-Jjw" customClass="OrderProductTableViewCell" customModule="MyShop" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="507" height="75"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="507" height="75"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mặt Hàng" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Fqy-ii-IsM">
+                        <rect key="frame" x="5" y="5" width="75" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="25" id="7qp-10-ufo"/>
+                            <constraint firstAttribute="width" constant="75" id="v64-Fb-LcA"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="qIT-y4-J9Z">
+                        <rect key="frame" x="85" y="5" width="192" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="25" id="6dt-1f-tb4"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits"/>
+                    </textField>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Số lượng" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="YeK-1R-fCG">
+                        <rect key="frame" x="292" y="5" width="70" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="70" id="9Jj-jA-htr"/>
+                            <constraint firstAttribute="height" constant="25" id="Ii4-fc-egL"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="kVY-DF-7ek">
+                        <rect key="frame" x="367" y="5" width="70" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="70" id="Ee0-xu-m1G"/>
+                            <constraint firstAttribute="height" constant="25" id="r8x-CH-9V7"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits"/>
+                    </textField>
+                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="0AS-4B-oSd">
+                        <rect key="frame" x="442" y="5" width="60" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="60" id="6NJ-AC-7dm"/>
+                            <constraint firstAttribute="height" constant="25" id="ToR-JQ-gI7"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits"/>
+                    </textField>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Đơn giá" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i73-xr-7eH">
+                        <rect key="frame" x="5" y="45" width="75" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="25" id="9Iw-gI-9S1"/>
+                            <constraint firstAttribute="width" constant="75" id="Xp3-n3-aCc"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="BOi-ZR-Lse">
+                        <rect key="frame" x="85" y="45" width="187" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="25" id="fR1-yD-Q8A"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits"/>
+                    </textField>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Thành tiền" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="RsI-Dw-6dP">
+                        <rect key="frame" x="287" y="45" width="75" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="25" id="Dt2-kM-fn5"/>
+                            <constraint firstAttribute="width" constant="75" id="XnM-70-8ud"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="OJj-0I-9zJ">
+                        <rect key="frame" x="367" y="45" width="135" height="25"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="25" id="NpU-m9-3eI"/>
+                            <constraint firstAttribute="width" constant="135" id="j7T-ZW-84K"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <textInputTraits key="textInputTraits"/>
+                    </textField>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="0AS-4B-oSd" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="BGP-GO-yZc"/>
+                    <constraint firstItem="kVY-DF-7ek" firstAttribute="leading" secondItem="YeK-1R-fCG" secondAttribute="trailing" constant="5" id="CjQ-If-n7E"/>
+                    <constraint firstAttribute="trailing" secondItem="OJj-0I-9zJ" secondAttribute="trailing" constant="5" id="Ftb-pq-HoR"/>
+                    <constraint firstItem="0AS-4B-oSd" firstAttribute="leading" secondItem="kVY-DF-7ek" secondAttribute="trailing" constant="5" id="I7s-Q6-tRX"/>
+                    <constraint firstItem="qIT-y4-J9Z" firstAttribute="leading" secondItem="Fqy-ii-IsM" secondAttribute="trailing" constant="5" id="ID4-ph-fna"/>
+                    <constraint firstItem="YeK-1R-fCG" firstAttribute="leading" secondItem="qIT-y4-J9Z" secondAttribute="trailing" constant="15" id="Moy-5E-Kdt"/>
+                    <constraint firstItem="qIT-y4-J9Z" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="RYp-4a-ws1"/>
+                    <constraint firstAttribute="trailing" secondItem="0AS-4B-oSd" secondAttribute="trailing" constant="5" id="S84-LG-3mm"/>
+                    <constraint firstItem="Fqy-ii-IsM" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="5" id="Vgn-2F-jFn"/>
+                    <constraint firstItem="i73-xr-7eH" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="5" id="XwI-9d-ee2"/>
+                    <constraint firstItem="BOi-ZR-Lse" firstAttribute="top" secondItem="qIT-y4-J9Z" secondAttribute="bottom" constant="15" id="ZQK-vx-hBm"/>
+                    <constraint firstItem="RsI-Dw-6dP" firstAttribute="top" secondItem="qIT-y4-J9Z" secondAttribute="bottom" constant="15" id="abS-50-5Ag"/>
+                    <constraint firstItem="RsI-Dw-6dP" firstAttribute="leading" secondItem="BOi-ZR-Lse" secondAttribute="trailing" constant="15" id="cND-rA-7Mg"/>
+                    <constraint firstItem="BOi-ZR-Lse" firstAttribute="leading" secondItem="i73-xr-7eH" secondAttribute="trailing" constant="5" id="fUk-kc-DCI"/>
+                    <constraint firstItem="YeK-1R-fCG" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="kgf-Ni-ni7"/>
+                    <constraint firstItem="OJj-0I-9zJ" firstAttribute="leading" secondItem="RsI-Dw-6dP" secondAttribute="trailing" constant="5" id="mVM-mG-ep8"/>
+                    <constraint firstItem="Fqy-ii-IsM" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="tpt-uw-8GS"/>
+                    <constraint firstItem="kVY-DF-7ek" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="5" id="vIk-7h-r0k"/>
+                    <constraint firstItem="i73-xr-7eH" firstAttribute="top" secondItem="Fqy-ii-IsM" secondAttribute="bottom" constant="15" id="y66-p9-BrT"/>
+                    <constraint firstItem="OJj-0I-9zJ" firstAttribute="top" secondItem="kVY-DF-7ek" secondAttribute="bottom" constant="15" id="ylm-2L-kIg"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="inventoryTF" destination="kVY-DF-7ek" id="lul-rV-Nbr"/>
+                <outlet property="priceTF" destination="i73-xr-7eH" id="yNQ-yM-fTO"/>
+                <outlet property="productNameTF" destination="qIT-y4-J9Z" id="eLQ-UT-2eg"/>
+                <outlet property="totalTF" destination="OJj-0I-9zJ" id="3o8-bN-YBZ"/>
+                <outlet property="unitTF" destination="0AS-4B-oSd" id="jMg-BS-4Xt"/>
+            </connections>
+            <point key="canvasLocation" x="249.61832061068702" y="62.323943661971832"/>
+        </tableViewCell>
+    </objects>
+</document>
