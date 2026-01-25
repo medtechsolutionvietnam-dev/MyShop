@@ -7,6 +7,7 @@
 
 import Foundation
 import FirebaseDatabase
+import UIKit
 
 protocol HangHoaViewModelDelegate: AnyObject {
     func didLoadProducts()
@@ -20,6 +21,7 @@ class HangHoaViewModel {
     private(set) var products: [Product] = []
     weak var delegate: HangHoaViewModelDelegate?
     private let databaseManager: HangHoaDBManager
+    private let activityIndicator = UIActivityIndicatorView(style: .large)
     
     // MARK: - Init
     init(databaseManager: HangHoaDBManager = .shared) {
@@ -32,7 +34,6 @@ class HangHoaViewModel {
     func loadProducts() {
         databaseManager.fetchAllProducts { [weak self] products, error in
             guard let self = self else { return }
-            
             DispatchQueue.main.async {
                 if let error = error {
                     self.delegate?.didFailWithError(error)

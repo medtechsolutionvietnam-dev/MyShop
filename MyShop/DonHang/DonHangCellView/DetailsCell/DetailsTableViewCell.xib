@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="24506" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24504"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="149" id="KGk-i7-Jjw" customClass="DetailsTableViewCell" customModule="MyShop" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="530" height="149"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="530" height="149"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qbY-75-Wzd">
+                        <rect key="frame" x="3" y="3" width="100" height="143"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="100" id="12o-QM-NgE"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TEy-8r-UCd">
+                        <rect key="frame" x="157" y="3" width="370" height="143"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="r4t-cv-QPb">
+                        <rect key="frame" x="104" y="3" width="50" height="143"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="50" id="JWi-mh-T4j"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="13"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="TEy-8r-UCd" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="3" id="21R-Yk-NXO"/>
+                    <constraint firstAttribute="bottom" secondItem="TEy-8r-UCd" secondAttribute="bottom" constant="3" id="DRh-sd-AjT"/>
+                    <constraint firstAttribute="bottom" secondItem="qbY-75-Wzd" secondAttribute="bottom" constant="3" id="Dud-uD-gs0"/>
+                    <constraint firstItem="r4t-cv-QPb" firstAttribute="leading" secondItem="qbY-75-Wzd" secondAttribute="trailing" constant="1" id="Gpm-RU-C73"/>
+                    <constraint firstItem="qbY-75-Wzd" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="3" id="Nfj-Z7-K3F"/>
+                    <constraint firstItem="r4t-cv-QPb" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="3" id="Nyz-ol-8IR"/>
+                    <constraint firstItem="TEy-8r-UCd" firstAttribute="leading" secondItem="r4t-cv-QPb" secondAttribute="trailing" constant="3" id="SVt-kS-cL1"/>
+                    <constraint firstItem="qbY-75-Wzd" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="3" id="UeY-r2-RbC"/>
+                    <constraint firstAttribute="trailing" secondItem="TEy-8r-UCd" secondAttribute="trailing" constant="3" id="ikS-aI-jCB"/>
+                    <constraint firstAttribute="bottom" secondItem="r4t-cv-QPb" secondAttribute="bottom" constant="3" id="yew-TC-Gca"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="moneyLabel" destination="TEy-8r-UCd" id="oDk-Pv-ZKQ"/>
+                <outlet property="productLabel" destination="qbY-75-Wzd" id="Nsu-hh-OqW"/>
+                <outlet property="quantityLabel" destination="r4t-cv-QPb" id="Koe-iu-cLN"/>
+            </connections>
+            <point key="canvasLocation" x="267.17557251908397" y="174.29577464788733"/>
+        </tableViewCell>
+    </objects>
+</document>

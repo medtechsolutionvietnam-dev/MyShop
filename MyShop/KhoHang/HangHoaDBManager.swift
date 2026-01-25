@@ -7,6 +7,7 @@
 
 import Foundation
 import FirebaseDatabase
+import UIKit
 
 class HangHoaDBManager {
     static let shared = HangHoaDBManager()
@@ -16,9 +17,12 @@ class HangHoaDBManager {
         return databaseRef.child("products")
     }
     
+    private let activityIndicator = UIActivityIndicatorView(style: .large)
+    
     // MARK: - Lấy toàn bộ sản phẩm
     func fetchAllProducts(completion: @escaping ([Product]?, Error?) -> Void) {
-        productsRef.observeSingleEvent(of: .value) { snapshot in
+        self.activityIndicator.startAnimating()
+        self.productsRef.observeSingleEvent(of: .value) { snapshot in
             var products: [Product] = []
             
             for child in snapshot.children {
@@ -43,13 +47,17 @@ class HangHoaDBManager {
             // products.sort { $0.createdAt ?? "" > $1.createdAt ?? "" }
             
             completion(products, nil)
+            self.activityIndicator.stopAnimating()
         } withCancel: { error in
             completion(nil, error)
+            self.activityIndicator.stopAnimating()
         }
+        self.activityIndicator.stopAnimating()
     }
     
     // MARK: - Lấy sản phẩm theo realtime (tự động cập nhật khi có thay đổi)
     func observeProducts(completion: @escaping ([Product]) -> Void) {
+        self.activityIndicator.startAnimating()
         productsRef.observe(.value) { snapshot in
             var products: [Product] = []
             
@@ -70,9 +78,10 @@ class HangHoaDBManager {
                     products.append(product)
                 }
             }
-            
+            self.activityIndicator.stopAnimating()
             completion(products)
         }
+        self.activityIndicator.stopAnimating()
     }
     
     // MARK: - Hàm xóa observer khi không cần thiết

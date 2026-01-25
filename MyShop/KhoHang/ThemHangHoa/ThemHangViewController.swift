@@ -15,6 +15,9 @@ class ThemHangViewController: UIViewController {
     @IBOutlet weak var donViTF: UITextField!
     @IBOutlet weak var giaBanTF: UITextField!
     @IBOutlet weak var noteTF: UITextField!
+    
+    private let activityIndicator = UIActivityIndicatorView(style: .large)
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
@@ -113,10 +116,10 @@ class ThemHangViewController: UIViewController {
     }
     
     private func showLoading() {
-        // Hiển thị indicator
+        self.activityIndicator.startAnimating()
     }
     
     private func hideLoading() {
-        // Ẩn indicator
+        self.activityIndicator.stopAnimating()
     }
 }
