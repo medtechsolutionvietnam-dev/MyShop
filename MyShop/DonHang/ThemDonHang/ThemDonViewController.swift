@@ -10,17 +10,42 @@ import UIKit
 class ThemDonViewController: UIViewController {
 
     @IBOutlet weak var tableView: UITableView!
-    
-    private var numberOfRow: Int = 1
-    
+
+    @IBOutlet weak var customerNameTF: UITextField!             // ten khach hang text field
+    @IBOutlet weak var customerPhoneNumberTF: UITextField!      // so dien thoai text field
+    @IBOutlet weak var customerAddressTF: UITextField!          // dia chi khach hang text field
+
+    @IBOutlet weak var paymentStatusSegment: UISegmentedControl!  // trang thai thoanh toan
+    @IBOutlet weak var shippingStatusSegment: UISegmentedControl! // trang thai ship
+
+    @IBOutlet weak var orderDateLabel: UILabel! // ngay len don
+    @IBOutlet weak var priorityLabel: UILabel!  // do uu tien
+
+    // date picker
+    private let datePicker = UIDatePicker()
+    private let dateFormatter = DateFormatter()
+    private var datePickerContainer: UIView?
+
+    var listOrder: [OrderHangHoa] = []
+
+    private var numberOfRow: Int = 0
+
     override func viewDidLoad() {
         super.viewDidLoad()
         self.setupTableView()
         
         // reset row = 1 when open screen
         self.numberOfRow = 1
+        self.setupUI()
     }
-    
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        // Cập nhật dữ liệu mới nhất mỗi khi màn hình xuất hiện
+        listOrder = OrderDataManager.shared.products
+        tableView.reloadData()
+    }
+
     // setup tableview
     private func setupTableView() {
         self.tableView.delegate = self
@@ -31,10 +56,193 @@ class ThemDonViewController: UIViewController {
     }
     
     private func resetDataAndGoBack() {
-        self.numberOfRow = 1
+        self.numberOfRow = 0
         self.dismiss(animated: true)
     }
-    
+
+    private func setupUI() {
+        self.paymentStatusSegment.selectedSegmentIndex = 0
+        self.shippingStatusSegment.selectedSegmentIndex = 0
+        self.customerNameTF.text = ""
+        self.customerPhoneNumberTF.text = ""
+        self.customerAddressTF.text = ""
+
+        self.setupDateLabel()
+        self.setupDateFormatter()
+    }
+
+    private func setupDateLabel() {
+        // Định dạng label
+        self.orderDateLabel.isUserInteractionEnabled = true
+        self.orderDateLabel.layer.cornerRadius = 8
+        self.orderDateLabel.layer.borderWidth = 1
+        self.orderDateLabel.layer.borderColor = UIColor.systemGray4.cgColor
+        self.orderDateLabel.textAlignment = .center
+        self.orderDateLabel.clipsToBounds = true
+
+        // Thêm tap gesture
+        let tapGesture = UITapGestureRecognizer(
+            target: self,
+            action: #selector(dateLabelTapped)
+        )
+        self.orderDateLabel.addGestureRecognizer(tapGesture)
+    }
+
+    private func setupDateFormatter() {
+        dateFormatter.dateFormat = "dd/MM/yyyy"
+        dateFormatter.locale = Locale(identifier: "vi_VN")
+        // Hiển thị ngày hôm nay
+        self.orderDateLabel.text = dateFormatter.string(from: Date())
+    }
+
+    @objc private func dateLabelTapped() {
+        self.showDatePicker()
+    }
+
+    private func showDatePicker() {
+        // Tính toán vị trí của label trong view controller
+        let labelFrame = self.orderDateLabel.convert(self.orderDateLabel.bounds, to: view)
+
+        // Kích thước của date picker container
+        let pickerHeight: CGFloat = 300
+        let pickerWidth: CGFloat = view.frame.width - 40 // Chiếm gần hết chiều rộng
+
+        // Tạo container view
+        let containerView = UIView()
+        containerView.backgroundColor = .systemBackground
+        containerView.layer.cornerRadius = 12
+        containerView.layer.shadowColor = UIColor.black.cgColor
+        containerView.layer.shadowOpacity = 0.2
+        containerView.layer.shadowRadius = 8
+        containerView.layer.shadowOffset = CGSize(width: 0, height: 4)
+        containerView.layer.masksToBounds = false
+        containerView.layer.borderWidth = 1
+        containerView.layer.borderColor = UIColor.systemGray4.cgColor
+
+        // Căn chỉnh popup với label
+        let xPosition = max(10, min(labelFrame.origin.x, view.frame.width - pickerWidth - 10))
+        let yPosition = labelFrame.origin.y + labelFrame.height + 5
+
+        containerView.frame = CGRect(
+            x: xPosition,
+            y: yPosition,
+            width: pickerWidth,
+            height: pickerHeight
+        )
+
+        // Cấu hình DatePicker
+        datePicker.datePickerMode = .date
+        datePicker.date = dateFormatter.date(from: self.orderDateLabel.text ?? "") ?? Date()
+        datePicker.locale = Locale(identifier: "vi_VN")
+
+        if #available(iOS 13.4, *) {
+            datePicker.preferredDatePickerStyle = .wheels
+        }
+
+        datePicker.frame = CGRect(
+            x: 10,
+            y: 10,
+            width: pickerWidth - 20,
+            height: 230
+        )
+
+        // Tạo toolbar
+        let toolbar = UIToolbar()
+        toolbar.frame = CGRect(
+            x: 10,
+            y: 240,
+            width: pickerWidth - 20,
+            height: 50
+        )
+
+        let doneButton = UIBarButtonItem(
+            title: "Xong",
+            style: .prominent,
+            target: self,
+            action: #selector(datePickerDone)
+        )
+
+        let cancelButton = UIBarButtonItem(
+            title: "Hủy",
+            style: .plain,
+            target: self,
+            action: #selector(datePickerCancel)
+        )
+
+        let flexibleSpace = UIBarButtonItem(
+            barButtonSystemItem: .flexibleSpace,
+            target: nil,
+            action: nil
+        )
+
+        toolbar.setItems([cancelButton, flexibleSpace, doneButton], animated: false)
+
+        // Thêm vào container
+        containerView.addSubview(datePicker)
+        containerView.addSubview(toolbar)
+
+        // Thêm vào view
+        view.addSubview(containerView)
+        datePickerContainer = containerView
+
+        // Thêm mũi tên chỉ vào label (tùy chọn)
+        addArrowPointer(to: containerView, pointingTo: labelFrame)
+
+        // Animation hiển thị từ trên xuống
+        containerView.transform = CGAffineTransform(translationX: 0, y: -20)
+        containerView.alpha = 0
+        UIView.animate(withDuration: 0.3, delay: 0, usingSpringWithDamping: 0.7, initialSpringVelocity: 0.5, options: [], animations: {
+            containerView.transform = .identity
+            containerView.alpha = 1
+        })
+    }
+
+    private func addArrowPointer(to container: UIView, pointingTo labelFrame: CGRect) {
+        let arrowSize: CGFloat = 10
+
+        // Tạo layer hình tam giác
+        let arrowLayer = CAShapeLayer()
+        let arrowPath = UIBezierPath()
+
+        // Tính toán vị trí của mũi tên
+        let arrowX = labelFrame.midX - container.frame.origin.x - arrowSize
+
+        // Vẽ tam giác
+        arrowPath.move(to: CGPoint(x: arrowX, y: -arrowSize))
+        arrowPath.addLine(to: CGPoint(x: arrowX + arrowSize, y: 0))
+        arrowPath.addLine(to: CGPoint(x: arrowX - arrowSize, y: 0))
+        arrowPath.close()
+
+        arrowLayer.path = arrowPath.cgPath
+        arrowLayer.fillColor = UIColor.systemBackground.cgColor
+        arrowLayer.strokeColor = UIColor.systemGray4.cgColor
+        arrowLayer.lineWidth = 1
+
+        // Thêm vào container
+        container.layer.addSublayer(arrowLayer)
+    }
+
+    @objc private func datePickerDone() {
+        // Cập nhật label với ngày đã chọn
+        self.orderDateLabel.text = dateFormatter.string(from: datePicker.date)
+        hideDatePicker()
+    }
+
+    @objc private func datePickerCancel() {
+        hideDatePicker()
+    }
+
+    private func hideDatePicker() {
+        guard let container = datePickerContainer else { return }
+
+        UIView.animate(withDuration: 0.3, animations: {
+            container.frame.origin.y = self.view.frame.height
+        }) { _ in
+            container.removeFromSuperview()
+            self.datePickerContainer = nil
+        }
+    }
+
     
     @IBAction func closeBtnDidTapped(_ sender: UIButton) {
         Util.showConfirm(vc: self,
@@ -50,14 +258,18 @@ class ThemDonViewController: UIViewController {
         tableView.reloadData()
     }
     @IBAction func themCellBtnDidTapped(_ sender: UIButton) {
-        self.numberOfRow += 1
-        tableView.reloadData()
+//        self.numberOfRow += 1
+//        tableView.reloadData()
+        let vc = HangHoaDetailsViewController(nibName: "HangHoaDetailsViewController", bundle: nil)
+        vc.delegate = self
+        vc.modalPresentationStyle = .popover
+        self.present(vc, animated: true, completion: nil)
     }
 }
 
 extension ThemDonViewController: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return self.numberOfRow
+        return self.listOrder.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -69,5 +281,13 @@ extension ThemDonViewController: UITableViewDelegate, UITableViewDataSource {
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 75
+    }
+}
+
+extension ThemDonViewController: HangHoaDetailsDelegate {
+    func didAddProduct() {
+        // Cập nhật mảng products từ DataManager và reload table
+        listOrder = OrderDataManager.shared.products
+        self.tableView.reloadData()
     }
 }

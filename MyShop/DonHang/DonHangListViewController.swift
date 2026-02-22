@@ -68,8 +68,8 @@ class DonHangListViewController: UIViewController {
         
         // Kích thước của date picker container
         let pickerHeight: CGFloat = 300
-        let pickerWidth: CGFloat = view.frame.width - 20 // Chiếm gần hết chiều rộng
-        
+        let pickerWidth: CGFloat = view.frame.width - 40 // Chiếm gần hết chiều rộng
+
         // Tạo container view
         let containerView = UIView()
         containerView.backgroundColor = .systemBackground

@@ -10,6 +10,13 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="ThemDonViewController" customModule="MyShop" customModuleProvider="target">
             <connections>
+                <outlet property="customerAddressTF" destination="AqM-TI-imq" id="dJu-LB-6Y5"/>
+                <outlet property="customerNameTF" destination="5CJ-o0-dJV" id="2WW-ew-fbT"/>
+                <outlet property="customerPhoneNumberTF" destination="kex-PC-8mg" id="lPP-Op-QZS"/>
+                <outlet property="orderDateLabel" destination="qaN-Ct-A7b" id="hF3-KE-4nq"/>
+                <outlet property="paymentStatusSegment" destination="aPi-Cq-s67" id="aoB-TP-U7G"/>
+                <outlet property="priorityLabel" destination="KOz-4K-QRq" id="g5J-ph-gzV"/>
+                <outlet property="shippingStatusSegment" destination="EiX-aX-TJa" id="W7T-rs-403"/>
                 <outlet property="tableView" destination="5MG-ag-p8e" id="PEc-xF-JPU"/>
                 <outlet property="view" destination="i5M-Pr-FkT" id="sfx-zR-JGt"/>
             </connections>
@@ -164,17 +171,17 @@
                     <nil key="textColor"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ưu tiên" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KOz-4K-QRq">
-                    <rect key="frame" x="65" y="333" width="50" height="20"/>
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Trung bình" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KOz-4K-QRq">
+                    <rect key="frame" x="65" y="333" width="100" height="20"/>
                     <constraints>
-                        <constraint firstAttribute="width" constant="50" id="UoJ-pD-mpZ"/>
+                        <constraint firstAttribute="width" constant="100" id="UoJ-pD-mpZ"/>
                         <constraint firstAttribute="height" constant="20" id="kfN-xs-Ldf"/>
                     </constraints>
                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                    <nil key="textColor"/>
+                    <color key="textColor" systemColor="linkColor"/>
                     <nil key="highlightedColor"/>
                 </label>
-                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="01/01/2025" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qaN-Ct-A7b">
+                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="01/01/2025" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="qaN-Ct-A7b">
                     <rect key="frame" x="283" y="333" width="100" height="20"/>
                     <constraints>
                         <constraint firstAttribute="width" constant="100" id="dO4-wt-puG"/>
@@ -227,11 +234,14 @@
         </view>
     </objects>
     <resources>
+        <systemColor name="linkColor">
+            <color red="0.0" green="0.47843137254901963" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
         <systemColor name="systemGray6Color">
-            <color red="0.94901960780000005" green="0.94901960780000005" blue="0.96862745100000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+            <color red="0.94901960784313721" green="0.94901960784313721" blue="0.96862745098039216" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </systemColor>
     </resources>
 </document>
