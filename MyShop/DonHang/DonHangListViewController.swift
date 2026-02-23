@@ -208,7 +208,7 @@ class DonHangListViewController: UIViewController {
     
     @IBAction func addButtonDidSelected(_ sender: UIButton) {
         let themDonVC = ThemDonViewController(nibName: "ThemDonViewController", bundle: nil)
-        themDonVC.modalPresentationStyle = .popover
+        themDonVC.modalPresentationStyle = .fullScreen
         self.present(themDonVC, animated: true, completion: nil)
     }
 }

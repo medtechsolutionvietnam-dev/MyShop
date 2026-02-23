@@ -15,4 +15,12 @@ class OrderDataManager {
     func addProduct(_ product: OrderHangHoa) {
         products.append(product)
     }
+
+    func removeProduct(at index: Int) {
+        products.remove(at: index)
+    }
+
+    func removeAll() {
+        products.removeAll()
+    }
 }

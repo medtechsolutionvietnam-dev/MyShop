@@ -69,6 +69,7 @@ class ThemDonViewController: UIViewController {
 
         self.setupDateLabel()
         self.setupDateFormatter()
+        OrderDataManager.shared.removeAll()
     }
 
     private func setupDateLabel() {
@@ -242,7 +243,6 @@ class ThemDonViewController: UIViewController {
             self.datePickerContainer = nil
         }
     }
-
     
     @IBAction func closeBtnDidTapped(_ sender: UIButton) {
         Util.showConfirm(vc: self,
@@ -276,11 +276,12 @@ extension ThemDonViewController: UITableViewDelegate, UITableViewDataSource {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "OrderProductTableViewCell", for: indexPath) as? OrderProductTableViewCell else {
          return UITableViewCell()
         }
+        cell.fillData(order: listOrder[indexPath.row], index: indexPath.row)
         return cell
     }
     
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
-        return 75
+        return 60
     }
 }
 
