@@ -14,7 +14,9 @@ class DonHangTableViewCell: UITableViewCell {
     @IBOutlet weak var addressLabel: UILabel!
     @IBOutlet weak var phoneNumberLabel: UILabel!
     @IBOutlet weak var tableView: UITableView!
-    
+
+    private var listSanPham: [OrderHangHoa] = []
+
     override func awakeFromNib() {
         super.awakeFromNib()
         // Initialization code
@@ -27,17 +29,29 @@ class DonHangTableViewCell: UITableViewCell {
         let cellNib = UINib.init(nibName: "DetailsTableViewCell", bundle: nil)
         tableView.register(cellNib, forCellReuseIdentifier: "DetailsTableViewCell")
     }
+
+    func fillData(donHang: DonHangDetail) {
+        self.nameLabel.text = donHang.tenKhachHang
+        self.phoneNumberLabel.text = donHang.phoneNumber
+        self.addressLabel.text = donHang.diaChi
+
+        self.listSanPham = donHang.listHangHoa
+
+        // reload tableView
+        tableView.reloadData()
+    }
 }
 
 extension DonHangTableViewCell: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        5
+        self.listSanPham.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(withIdentifier: "DetailsTableViewCell", for: indexPath) as? DetailsTableViewCell else {
             return UITableViewCell()
         }
+        cell.fillData(sanPham: self.listSanPham[indexPath.row])
         return cell
     }
 }

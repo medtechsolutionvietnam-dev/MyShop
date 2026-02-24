@@ -42,7 +42,6 @@ class HangHoaViewModel {
                 
                 if let products = products {
                     self.products = products
-//                    self.sortProductsByDate()
                     self.delegate?.didLoadProducts()
                 }
             }

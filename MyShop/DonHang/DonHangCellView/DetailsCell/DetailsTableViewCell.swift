@@ -20,5 +20,11 @@ class DetailsTableViewCell: UITableViewCell {
     override func setSelected(_ selected: Bool, animated: Bool) {
         super.setSelected(selected, animated: animated)
     }
-    
+
+    func fillData(sanPham: OrderHangHoa) {
+        self.productLabel.text = sanPham.tenHangHoa
+        self.quantityLabel.text = (sanPham.soLuong ?? "") + " " + (sanPham.donVi ?? "")
+        self.moneyLabel.text = sanPham.thanhTien
+    }
+
 }

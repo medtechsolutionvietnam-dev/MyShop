@@ -19,12 +19,18 @@ class ThemDonViewController: UIViewController {
     @IBOutlet weak var shippingStatusSegment: UISegmentedControl! // trang thai ship
 
     @IBOutlet weak var orderDateLabel: UILabel! // ngay len don
-    @IBOutlet weak var priorityLabel: UILabel!  // do uu tien
+
+    @IBOutlet weak var priorityButton: UIButton!
+    @IBOutlet weak var themSPButton: UIButton!
 
     // date picker
     private let datePicker = UIDatePicker()
     private let dateFormatter = DateFormatter()
     private var datePickerContainer: UIView?
+
+    private var selectedIndex = 1
+
+    private var viewModel: DonHangViewModel!
 
     var listOrder: [OrderHangHoa] = []
 
@@ -70,6 +76,12 @@ class ThemDonViewController: UIViewController {
         self.setupDateLabel()
         self.setupDateFormatter()
         OrderDataManager.shared.removeAll()
+
+        self.layoutButton(button: self.priorityButton)
+        self.layoutButton(button: self.themSPButton)
+
+        self.viewModel = DonHangViewModel()
+        viewModel.delegate = self
     }
 
     private func setupDateLabel() {
@@ -87,6 +99,12 @@ class ThemDonViewController: UIViewController {
             action: #selector(dateLabelTapped)
         )
         self.orderDateLabel.addGestureRecognizer(tapGesture)
+    }
+
+    private func layoutButton(button: UIButton) {
+        button.layer.cornerRadius = 4
+        button.layer.borderWidth = 1
+        button.layer.borderColor = UIColor.tintColor.cgColor
     }
 
     private func setupDateFormatter() {
@@ -243,7 +261,54 @@ class ThemDonViewController: UIViewController {
             self.datePickerContainer = nil
         }
     }
-    
+
+    // make register data
+    private func makeRegisterData() -> DonHangDetail {
+        var paymentStatus = "0"
+        var shippingStatus = "0"
+        var priority = "1"
+
+        if self.paymentStatusSegment.selectedSegmentIndex == 1 {
+            paymentStatus = "1"
+        }
+
+        if self.shippingStatusSegment.selectedSegmentIndex == 1 {
+            shippingStatus = "1"
+        }
+
+        if self.priorityButton.title(for: .normal) == "Cao" {
+            priority = "0"
+        } else if self.priorityButton.title(for: .normal) == "Thấp" {
+            priority = "2"
+        }
+
+        var registerDate = "2026-01-01 00:00:00"
+        let dateformater = DateFormatter()
+        dateformater.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        dateformater.locale = Locale(identifier: "vi_VN")
+        registerDate = dateformater.string(from: Date())
+
+        let registerData: DonHangDetail = .init(id: "",
+                                                tenKhachHang: self.customerNameTF.text ?? "",
+                                                phoneNumber: self.customerPhoneNumberTF.text ?? "",
+                                                diaChi: self.customerAddressTF.text ?? "",
+                                                paymentStatus: paymentStatus,
+                                                shippingStatus: shippingStatus,
+                                                priority: priority,
+                                                createdDate: self.orderDateLabel.text ?? "",
+                                                registerDate: registerDate,
+                                                listHangHoa: self.listOrder
+        )
+        return registerData
+    }
+
+    // show Alert
+    private func showAlert(title: String, message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default, handler: nil))
+        self.present(alert, animated: true, completion: nil)
+    }
+
     @IBAction func closeBtnDidTapped(_ sender: UIButton) {
         Util.showConfirm(vc: self,
                          title: "Cảnh báo",
@@ -254,8 +319,7 @@ class ThemDonViewController: UIViewController {
     }
     
     @IBAction func registerBtnDidTapped(_ sender: UIButton) {
-        self.numberOfRow += 1
-        tableView.reloadData()
+        viewModel.registerOrder(order: self.makeRegisterData())
     }
     @IBAction func themCellBtnDidTapped(_ sender: UIButton) {
 //        self.numberOfRow += 1
@@ -264,6 +328,24 @@ class ThemDonViewController: UIViewController {
         vc.delegate = self
         vc.modalPresentationStyle = .popover
         self.present(vc, animated: true, completion: nil)
+    }
+
+    @IBAction func priorityBtnDidTapped(_ sender: UIButton) {
+        let popupSelect = GCPopUpSelectViewController()
+        popupSelect.setupPopup(sourceView: sender, parentVC: self, popupSize: CGSize(width: 220, height: 180), permittedArrowDirections: .any)
+        let options = ["Cao","Trung bình","Thấp"]
+        popupSelect.setContents(contents: options,
+                                accessoryType: .checkmark,
+                                indexSelected: self.selectedIndex)
+        popupSelect.showPopup()
+
+        // action
+        popupSelect.didSelectRowAt = { [weak self] index, priorityStr in
+            guard let strongSelf = self else { return }
+            strongSelf.priorityButton.setTitle(priorityStr, for: .normal)
+            strongSelf.priorityButton.titleLabel?.font = UIFont.systemFont(ofSize: 15, weight: .medium)
+            strongSelf.selectedIndex = index
+        }
     }
 }
 
@@ -291,4 +373,34 @@ extension ThemDonViewController: HangHoaDetailsDelegate {
         listOrder = OrderDataManager.shared.products
         self.tableView.reloadData()
     }
+}
+
+extension ThemDonViewController: UIPopoverPresentationControllerDelegate {
+    func adaptivePresentationStyle(for controller: UIPresentationController, traitCollection: UITraitCollection) -> UIModalPresentationStyle {
+        return .none
+    }
+}
+
+extension ThemDonViewController: DonHangViewModelDelegate {
+    func didLoadOrders() {
+        print("Don hang loaded")
+    }
+    
+    func didRegisterOrder() {
+        let alert = UIAlertController(title: "Thông báo", message: "Đăng ký đơn hàng thành công", preferredStyle: .alert)
+        let okAction = UIAlertAction(title: "OK", style: .default, handler: { _ in
+            self.resetDataAndGoBack()
+        })
+        alert.addAction(okAction)
+        self.present(alert, animated: true, completion: nil)
+    }
+    
+    func didFailWithError(_ error: any Error) {
+        self.showAlert(title: "Thông báo", message: "Đăng ký đơn hàng thất bại")
+    }
+    
+    func didDeleteProduct(at index: Int) {
+        self.showAlert(title: "Thông báo", message: "Xóa sản phẩm thành công")
+    }
+    
 }
